@@ -1,0 +1,3 @@
+model,params,train_rows,val_pr_auc,train_seconds,infer_ms_per_10k
+logreg,{'alpha': 0.1},1539414,0.9775008070185468,53.6,0.28
+hgb,"{'learning_rate': 0.1, 'max_leaf_nodes': 127, 'max_iter': 200}",1539414,0.9999555778164597,17.3,14.76

@@ -1,0 +1,16 @@
+label,n_test,detected / total,recall,note
+BENIGN,279448,169 / 279448,,flagged = false alarms
+DoS Hulk,25904,25892 / 25904,0.9995,
+DDoS,19202,19199 / 19202,0.9998,
+DoS GoldenEye,1543,1543 / 1543,1.0,
+FTP-Patator,890,889 / 890,0.9989,
+DoS slowloris,806,806 / 806,1.0,
+DoS Slowhttptest,784,781 / 784,0.9962,
+SSH-Patator,483,481 / 483,0.9959,
+PortScan,278,276 / 278,0.9928,
+Web Attack - Brute Force,220,212 / 220,0.9636,
+Bot,210,170 / 210,0.8095,
+Web Attack - XSS,98,92 / 98,0.9388,
+Infiltration,5,3 / 5,0.6,"few examples: counts only, no conclusions"
+Web Attack - Sql Injection,3,2 / 3,0.6667,"few examples: counts only, no conclusions"
+Heartbleed,1,1 / 1,1.0,"few examples: counts only, no conclusions"

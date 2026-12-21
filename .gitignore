@@ -1,0 +1,22 @@
+# --- never commit the dataset or anything derived from it row by row ---
+data/
+artifacts/
+*.csv.zip
+MachineLearningCSV.*
+# (the split manifest in manifests/ is committed on purpose: it holds row ids, no features)
+
+# --- environment / caches ---
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+reports/screenshots/_html/
+
+# --- LaTeX build files ---
+reports/*.aux
+reports/*.log
+reports/*.out
+reports/*.bbl
+reports/*.blg
+reports/*.synctex.gz

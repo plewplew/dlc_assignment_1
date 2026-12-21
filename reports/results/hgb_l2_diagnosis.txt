@@ -1,0 +1,5 @@
+# Output of the diagnosis that motivated HGB_FIXED = {"l2_regularization": 1.0}
+# (train/validation only; learning_rate=0.05, max_leaf_nodes=31, max_iter=500, full training split)
+# Reproduce with: .venv/bin/python scripts/hgb_stability_check.py
+{'learning_rate': 0.05, 'max_leaf_nodes': 31, 'max_iter': 500, 'l2_regularization': 0.0} 32s val PR-AUC every 50 iters: [0.999166, 0.999733, 0.999885, 0.999905, 0.998773, 0.996457, 0.989403, 0.996064, 0.996, 0.996585] | max |raw score|: 287015.96897550113
+{'learning_rate': 0.05, 'max_leaf_nodes': 31, 'max_iter': 500, 'l2_regularization': 1.0} 36s val PR-AUC every 50 iters: [0.99913, 0.999738, 0.999885, 0.999908, 0.999924, 0.999932, 0.999939, 0.999941, 0.999943, 0.999944] | max |raw score|: 16.86540970495478

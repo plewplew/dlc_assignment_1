@@ -1,0 +1,5 @@
+stage,rows,removed
+raw rows,2830743,0
+drop rows with missing label,2830743,0
+drop exact duplicate rows,2199785,630958
+conflicting duplicates (drop_all),2199163,622

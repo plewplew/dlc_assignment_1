@@ -1,0 +1,9 @@
+file,day,bytes,md5
+Monday-WorkingHours.pcap_ISCX.csv,Mon,176927918,12ca72e319041856f6410e9a14d40581
+Tuesday-WorkingHours.pcap_ISCX.csv,Tue,135078995,df16dccfd59a4ee126690fd6b71ee0a4
+Wednesday-workingHours.pcap_ISCX.csv,Wed,225166395,bf0dd7e9d991987df4e13ea58a1b409c
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Thu-AM,52023263,13e1c70d2b380bf5d90f82e60e7befb1
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Thu-PM,83102436,29ab45bfe378d983552a801d0a90cac8
+Friday-WorkingHours-Morning.pcap_ISCX.csv,Fri-AM,58316725,134224ec64782709ae1078379f72c4fa
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Fri-PM-PortScan,76906168,4892380364f9c7ef297d3094d19f26bf
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Fri-PM-DDoS,77123859,b2b2764e4c8a4c390506de7ee81c32ee
