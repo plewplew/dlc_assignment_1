@@ -22,22 +22,3 @@ The **Reason** lines are yours to write, in your own words, using the evidence p
 | 14 | "Best model" rule | highest **validation** PR-AUC (MLP = mean of its seeds) | - | 05 section 3 | 05 |
 | 15 | Naive pipeline columns | same feature columns as the clean pipeline (only the 3 leakage routes differ) | naive keeps all columns | 06 `shot-A18` | 06 |
 | 16 | Data source | 8 CSVs from a Hugging Face mirror (see README); per-file MD5 in `reports/results/raw_file_md5.csv` | official `MachineLearningCSV.zip` + `.md5` | README "Data" | 01 |
-
-## Reasons (YOU WRITE)
-
-1. Destination Port:
-2. Conflicting duplicates:
-3. Negative values:
-4. Stratification:
-5. Identical columns:
-6. Constant columns:
-7. NaN / Infinity:
-8. Scaling:
-9. float32:
-10. Baseline tuning:
-11. MLP configuration:
-12. pos_weight:
-13. Threshold rule:
-14. Best-model rule:
-15. Naive pipeline columns:
-16. Data source:

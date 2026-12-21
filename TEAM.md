@@ -2,23 +2,9 @@
 
 | | |
 |---|---|
-| Team name | TODO (archive: `DLC_A1_<TeamName>.zip`) |
-| Members | TODO Person A, TODO Person B |
-| Moodle deadline | TODO |
-| Repository | TODO link |
+| Members | Alikhan Nassyrov, Aliya Zhengiskhan |
+| Group | CS-2431 |
+| Course | Deep Learning in Cybersecurity, Astana IT University |
+| Repository | https://github.com/plewplew/dlc_assignment_1 |
 
-## Task ownership (from DLC_A1_Full_Guide.md, change if you split differently)
-
-| Task | Owner | Reviewer |
-|---|---|---|
-| 1 Audit | A | B |
-| 2 Cleaning and splits | A | B |
-| 3 Baselines | B | A |
-| 4 MLP | A | B |
-| 5 Evaluation (test set, once) | B | A |
-| 6 Leakage experiment | A | B |
-| Report: Data, Method, Leakage | A | B |
-| Report: Results, Discussion, Conclusion | B | A |
-| Abstract, Introduction, Limitations | both | both |
-
-Each member commits their own work under their own Git identity; Appendix B cites the commit hashes.
+Individual contributions are stated in Appendix B of the report.

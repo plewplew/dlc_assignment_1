@@ -14,9 +14,8 @@ leaky pipeline that measures how much leakage inflates results.
 | `reports/results/` | Every number the notebooks produced (`summary.json`, CSV tables, `test_access_log.txt`) |
 | `reports/figures/`, `reports/tables/` | Figures (PNG) and LaTeX tables made by the notebooks |
 | `reports/screenshots/` | Appendix A screenshots (code + output + execution counter), `index.md` lists captions |
-| `reports/report.tex` | IEEE (IEEEtran) report skeleton wired to the figures/tables/screenshots; prose = TODO |
-| `notes/decisions.md` | Table of all decisions with evidence pointers; reasons to be written by the team |
-| `notes/answers_template.md` | All task questions with "where to look"; answers to be written by the team |
+| Report | `DLC_A1_report.pdf` in the submission archive (IEEE conference layout, written in Word); its figures, tables and Appendix A screenshots come from `reports/` |
+| `notes/decisions.md` | Table of all data and evaluation decisions with evidence pointers (reasons: Section III of the report) |
 | `reports/ai_use_log.md` | AI-use log for Appendix B |
 | `tests/test_pipeline.py` | Zero overlap, scaler fitted on train only, manifest rebuild, unit tests |
 
@@ -122,9 +121,6 @@ weight decay 1e-5, batch 2048, patience 5, `pos_weight = n_neg / n_pos`,
 | Threshold rule | `THRESHOLD_RULE = "recall_at_fpr"` | 05 |
 | MLP in the leakage experiment too | `NAIVE_MODELS = ["hgb", "mlp"]` | 06 |
 
-## Still to do by the team (not generated)
+## Team
 
-Audit conclusions (`CONCLUSIONS` dict in notebook 01, then re-run 01), reasons in
-`notes/decisions.md`, answers in `notes/answers_template.md`, the report prose in
-`reports/report.tex`, Appendix B, `TEAM.md`, and committing your own work under your own Git
-identities.
+Alikhan Nassyrov and Aliya Zhengiskhan, group CS-2431 (see `TEAM.md`).

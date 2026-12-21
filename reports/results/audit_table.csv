@@ -1,16 +1,16 @@
 finding,count,where,conclusion
-Column names with leading spaces,65,header of every file,
-Duplicated column name,1,'Fwd Header Length' appears twice -> 'Fwd Header Length.1',
-Exact duplicate rows (features + label),"331,200 (11.70%)","top labels: BENIGN (199,417), PortScan (68,111), DoS Hulk (58,224)",
-"Conflicting duplicates (same features, different labels)","719 vectors / 7,144 rows","BENIGN | DoS Hulk (5,510), BENIGN | PortScan (1,618), BENIGN | DDoS (9)",
-NaN values,"1,358",Flow Bytes/s,
-Infinity values,"4,376","Flow Bytes/s, Flow Packets/s",
-Negative values in non-negative columns,"2,446,321","13 columns; most: Init_Win_bytes_backward (1,441,552), Init_Win_bytes_forward (1,001,189), Flow IAT Min (2,891)",
-Constant columns,8,"Bwd PSH Flags, Bwd URG Flags, Fwd Avg Bytes/Bulk, Fwd Avg Packets/Bulk, Fwd Avg Bulk Rate, Bwd Avg Bytes/Bulk, Bwd Avg Packets/Bulk, Bwd Avg Bulk Rate",
-Columns identical to another column,7,Total Fwd Packets = Subflow Fwd Packets; Total Backward Packets = Subflow Bwd Packets; Fwd Packet Length Mean = Avg Fwd Segment Size; Bwd Packet Length Mean = Avg Bwd Segment Size; Fwd PSH Flags = SYN Flag Count; Fwd URG Flags = CWE Flag Count; Fwd Header Length = Fwd Header Length.1,
-Label strings with encoding problems,"2,180","'Web Attack � Brute Force', 'Web Attack � XSS', 'Web Attack � Sql Injection'",
-Rows with a missing label,0,all-NaN feature rows: 0,
-Destination Port is a feature,"53,805 distinct ports",all files,
-Class imbalance,19.70% attack rows,"attack share per session: Mon 0.0%, Tue 3.1%, Wed 36.5%, Thu-AM 1.3%, Thu-PM 0.0%, Fri-AM 1.0%, Fri-PM-PortScan 55.5%, Fri-PM-DDoS 56.7%",
-Rare attack labels (< 100 rows),3,"Infiltration (36), Web Attack ï¿½ Sql Injection (21), Heartbleed (11)",
-float32 rounding creates extra duplicates,"22,819","float64: 308,381 vs float32: 331,200 exact duplicates",
+Column names with leading spaces,65,header of every file,"Strip names when loading, otherwise lookups by name fail silently."
+Duplicated column name,1,'Fwd Header Length' appears twice -> 'Fwd Header Length.1',The second copy carries no new information; drop it before deduplication.
+Exact duplicate rows (features + label),"331,200 (11.70%)","top labels: BENIGN (199,417), PortScan (68,111), DoS Hulk (58,224)",Copies would land in both train and test after a random split; remove them before splitting.
+"Conflicting duplicates (same features, different labels)","719 vectors / 7,144 rows","BENIGN | DoS Hulk (5,510), BENIGN | PortScan (1,618), BENIGN | DDoS (9)",The label cannot be learned from the features for these vectors; drop them.
+NaN values,"1,358",Flow Bytes/s,Caused by a zero flow duration (0/0); treat as missing and impute with a train-only median.
+Infinity values,"4,376","Flow Bytes/s, Flow Packets/s",Caused by division by a zero duration; convert to NaN and impute like the NaN values.
+Negative values in non-negative columns,"2,446,321","13 columns; most: Init_Win_bytes_backward (1,441,552), Init_Win_bytes_forward (1,001,189), Flow IAT Min (2,891)",Mostly -1 meaning 'not observed'; clip at 0 and keep a flag column.
+Constant columns,8,"Bwd PSH Flags, Bwd URG Flags, Fwd Avg Bytes/Bulk, Fwd Avg Packets/Bulk, Fwd Avg Bulk Rate, Bwd Avg Bytes/Bulk, Bwd Avg Packets/Bulk, Bwd Avg Bulk Rate",No information; drop them with a variance filter fitted on train.
+Columns identical to another column,7,Total Fwd Packets = Subflow Fwd Packets; Total Backward Packets = Subflow Bwd Packets; Fwd Packet Length Mean = Avg Fwd Segment Size; Bwd Packet Length Mean = Avg Bwd Segment Size; Fwd PSH Flags = SYN Flag Count; Fwd URG Flags = CWE Flag Count; Fwd Header Length = Fwd Header Length.1,Redundant copies; keep one column of each pair.
+Label strings with encoding problems,"2,180","'Web Attack � Brute Force', 'Web Attack � XSS', 'Web Attack � Sql Injection'",The dash was lost in encoding; repair the strings before using the labels.
+Rows with a missing label,0,all-NaN feature rows: 0,No empty rows in these files; nothing to remove.
+Destination Port is a feature,"53,805 distinct ports",all files,A testbed-specific identifier the model could memorise; decide before deduplication.
+Class imbalance,19.70% attack rows,"attack share per session: Mon 0.0%, Tue 3.1%, Wed 36.5%, Thu-AM 1.3%, Thu-PM 0.0%, Fri-AM 1.0%, Fri-PM-PortScan 55.5%, Fri-PM-DDoS 56.7%","Attacks are a minority and vary by session; use PR-AUC, class weighting and a stratified split."
+Rare attack labels (< 100 rows),3,"Infiltration (36), Web Attack ï¿½ Sql Injection (21), Heartbleed (11)",Too few rows for reliable per-label metrics; report them as counts only.
+float32 rounding creates extra duplicates,"22,819","float64: 308,381 vs float32: 331,200 exact duplicates",Deduplicate on the float32 values the model actually sees.
